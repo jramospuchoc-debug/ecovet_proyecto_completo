@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecovet Huánuco | Veterinaria Digital & Cero Papel</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #11dc6c;
+            --secondary-color: #130074;
+            --dark-color: #0f172a;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+
+        .navbar-custom {
+            background-color: #ffffff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        /* HERO SECTION CON IMAGEN DE FONDO Y DEGRADADO */
+        .hero-section {
+            background: linear-gradient(rgba(19, 0, 116, 0.85), rgba(15, 23, 42, 0.92)), 
+                        url('https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&q=80&w=1920') center/cover no-repeat;
+            color: #ffffff;
+            padding: 90px 0 80px 0;
+            position: relative;
+        }
+
+        .hero-title {
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-description {
+            color: #e2e8f0;
+            font-size: 1.15rem;
+        }
+
+        .card-custom {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            transition: all 0.3s ease;
+            background: #ffffff;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+        }
+
+        .btn-ecovet {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-weight: 700;
+            border-radius: 50px;
+            padding: 12px 30px;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .btn-ecovet:hover {
+            background-color: #0ebf5c;
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(17, 220, 108, 0.4);
+        }
+
+        .service-section {
+            background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
+        }
+
+        .service-icon {
+            width: 75px;
+            height: 75px;
+            background-color: #dcfce7;
+            color: #15803d;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 20px;
+        }
+
+        .doctor-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 25px;
+            color: #0f172a;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .doctor-img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #ffffff;
+            border-radius: 50px;
+            padding: 14px 24px;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .floating-whatsapp:hover {
+            color: #ffffff;
+            background-color: #1ebe5d;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-success fs-3 d-flex align-items-center" href="#">
+                <i class="fa-solid fa-leaf text-success me-2"></i>ECOVET
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item"><a class="nav-link fw-bold px-3 text-dark" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold px-3 text-dark" href="#promos">Promociones</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold px-3 text-dark" href="#servicios">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link fw-bold px-3 text-dark" href="#equipo">Equipo Médico</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <a th:href="@{/login}" class="btn btn-ecovet shadow-sm">
+                            <i class="fa-solid fa-user-lock me-2"></i> Acceso Sistema
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 mb-5 mb-lg-0">
+                    <span class="badge bg-success mb-3 px-3 py-2 fs-6 rounded-pill">
+                        <i class="fa-solid fa-leaf me-1"></i> Modelo Cero Papel - Huánuco
+                    </span>
+                    <h1 class="display-4 fw-bold mb-3 hero-title">Atención Veterinaria Digital & Spa en Tiempo Real</h1>
+                    <p class="lead mb-4 hero-description">
+                        La primera clínica veterinaria ecológica de Huánuco. Administra la salud de tu mascota desde tu smartphone con seguimiento en vivo de baño, grooming y consultas.
+                    </p>
+
+                    <div class="d-flex gap-3">
+                        <a href="#contacto" class="btn btn-ecovet shadow">Agendar Cita Ahora</a>
+                        <a th:href="@{/login}" class="btn btn-outline-light rounded-pill px-4 fw-bold">Consultar mi Mascota</a>
+                    </div>
+                </div>
+                
+                <!-- Formulario de Registro de Cita -->
+                <div class="col-lg-5" id="contacto">
+                    <div class="card card-custom p-4 p-md-5 text-dark">
+                        <div class="text-center mb-4">
+                            <h3 class="fw-bold" style="color: var(--secondary-color);">¡AGENDAR CITA DIGITAL!</h3>
+                            <p class="text-muted small">Registra tus datos para coordinar la atención de tu mascota.</p>
+                        </div>
+                        
+                        <form th:action="@{/guardar}" method="post" th:object="${cita}">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold text-secondary">DNI o Nombre del Dueño</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fa-solid fa-id-card text-muted"></i></span>
+                                    <input type="text" class="form-control" th:field="*{dniCliente}" placeholder="Ej. 71938512" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold text-secondary">Nombre de la Mascota</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fa-solid fa-dog text-muted"></i></span>
+                                    <input type="text" class="form-control" th:field="*{nombreMascota}" placeholder="Ej. Mabel, Thor" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold text-secondary">Servicio Requerido</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light"><i class="fa-solid fa-list-check text-muted"></i></span>
+                                    <select class="form-select" th:field="*{servicioSolicitado}" required>
+                                        <option value="">Selecciona un servicio</option>
+                                        <option value="Baño & Spa">Baño & Spa Dermatológico</option>
+                                        <option value="Grooming y Corte">Grooming & Corte de Raza</option>
+                                        <option value="Consulta Médica">Consulta Médica Presencial</option>
+                                        <option value="Vacunación">Vacunación y Desparasitación</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <input type="hidden" name="estadoSpa" value="Recepción">
+                            <input type="hidden" name="progresoPorcentaje" value="10">
+
+                            <button type="submit" class="btn btn-ecovet w-100 mt-3 py-3 fs-6">
+                                <i class="fa-solid fa-calendar-check me-2"></i> Confirmar Cita Digital
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMOS -->
+    <section id="promos" class="py-5">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <span class="text-success fw-bold text-uppercase tracking-wider">Promociones Activas</span>
+                <h2 class="fw-bold display-6" style="color: var(--secondary-color);">Campañas del Mes en Huánuco</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card card-custom h-100 p-4 text-center">
+                        <div class="service-icon"><i class="fa-solid fa-shower"></i></div>
+                        <h4 class="fw-bold">Pack Spa & Grooming</h4>
+                        <p class="text-muted small my-3">Baño medicado, corte de uñas, limpieza de oídos y seguimiento Web en vivo.</p>
+                        <div class="mt-auto">
+                            <h2 class="text-success fw-bold mb-3">S/ 45.00</h2>
+                            <a href="#contacto" class="btn btn-ecovet w-100">Agendar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card card-custom h-100 p-4 text-center border border-success border-2">
+                        <div class="service-icon" style="background-color: #e0e7ff; color: var(--secondary-color);">
+                            <i class="fa-solid fa-syringe"></i>
+                        </div>
+                        <h4 class="fw-bold">Vacunación Completa</h4>
+                        <p class="text-muted small my-3">Vacuna quíntuple o triple felina + desparasitación + carnet digital.</p>
+                        <div class="mt-auto">
+                            <h2 class="fw-bold mb-3" style="color: var(--secondary-color);">S/ 55.00</h2>
+                            <a href="#contacto" class="btn btn-ecovet w-100">Agendar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card card-custom h-100 p-4 text-center">
+                        <div class="service-icon"><i class="fa-solid fa-stethoscope"></i></div>
+                        <h4 class="fw-bold">Chequeo Preventivo</h4>
+                        <p class="text-muted small my-3">Evaluación médica general + examen de laboratorio + historial en la nube.</p>
+                        <div class="mt-auto">
+                            <h2 class="text-dark fw-bold mb-3">S/ 70.00</h2>
+                            <a href="#contacto" class="btn btn-ecovet w-100">Agendar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="py-5 service-section">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-6" style="color: var(--secondary-color);">Servicios Ecosostenibles</h2>
+                <p class="text-muted">Gestión clínica 100% digital bajo el concepto Cero Papel</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card card-custom p-4 text-center h-100">
+                        <div class="service-icon"><i class="fa-solid fa-bath"></i></div>
+                        <h5 class="fw-bold">Spa & Grooming</h5>
+                        <p class="text-muted small mb-0">Baños medicados y corte con barra de seguimiento en vivo.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card card-custom p-4 text-center h-100">
+                        <div class="service-icon"><i class="fa-solid fa-user-doctor"></i></div>
+                        <h5 class="fw-bold">Consultas Médicas</h5>
+                        <p class="text-muted small mb-0">Atención integral con historia clínica digital centralizada.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card card-custom p-4 text-center h-100">
+                        <div class="service-icon"><i class="fa-solid fa-microscope"></i></div>
+                        <h5 class="fw-bold">Laboratorio</h5>
+                        <p class="text-muted small mb-0">Exámenes clínicos y resultados cargados a la plataforma.</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card card-custom p-4 text-center h-100">
+                        <div class="service-icon"><i class="fa-solid fa-laptop-medical"></i></div>
+                        <h5 class="fw-bold">Teleconsultas</h5>
+                        <p class="text-muted small mb-0">Monitoreo y orientación médica sin salir de casa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EQUIPO MÉDICO -->
+    <section id="equipo" class="py-5" style="background: linear-gradient(135deg, var(--secondary-color) 0%, #1e1b4b 100%);">
+        <div class="container py-4 text-white">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold display-6">Médicos Veterinarios de Cabecera</h2>
+                <p class="text-light opacity-75">Personal calificado para el cuidado de tus mascotas en Huánuco</p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="doctor-card text-center h-100">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=250" class="doctor-img" alt="Dr. Pedro Ramos">
+                        <h5 class="fw-bold mb-1">Dr. Pedro Ramos</h5>
+                        <span class="badge bg-success-subtle text-success fw-bold mb-2">Atención Clínica</span>
+                        <p class="text-muted small mb-0">CMVP 5446<br>Especialista en medicina veterinaria preventiva.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="doctor-card text-center h-100">
+                        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=250" class="doctor-img" alt="Dra. Gabriela Alva">
+                        <h5 class="fw-bold mb-1">Dra. Gabriela Alva</h5>
+                        <span class="badge bg-success-subtle text-success fw-bold mb-2">Especialista Spa</span>
+                        <p class="text-muted small mb-0">CMVP 10569<br>Especialista en dermatología y estética animal.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="doctor-card text-center h-100">
+                        <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=250" class="doctor-img" alt="Dr. Miguel Paredes">
+                        <h5 class="fw-bold mb-1">Dr. Miguel Paredes</h5>
+                        <span class="badge bg-success-subtle text-success fw-bold mb-2">Cirugía y Grooming</span>
+                        <p class="text-muted small mb-0">CMVP 1629<br>Cirugía general y cortes estilizados de raza.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER CON ICONOS VISIBLES -->
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h4 class="text-success fw-bold mb-3"><i class="fa-solid fa-leaf me-2"></i>ECOVET HUÁNUCO</h4>
+                    <p class="text-light opacity-75 small">Atención veterinaria digital con concepto ecológico Cero Papel en la ciudad de Huánuco.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3 text-white">Contacto & Sede</h5>
+                    <p class="text-light mb-2 small"><i class="fa-solid fa-location-dot text-success me-2 fs-5"></i> Av. Universitaria 123, Huánuco, Perú</p>
+                    <p class="text-light mb-2 small"><i class="fa-solid fa-phone text-success me-2 fs-5"></i> (+51) 923 514 364</p>
+                    <p class="text-light small"><i class="fa-solid fa-envelope text-success me-2 fs-5"></i> contacto@ecovet.pe</p>
+                </div>
+                <div class="col-md-4">
+                    <h5 class="fw-bold mb-3 text-white">Acceso al Sistema</h5>
+                    <a th:href="@{/login}" class="btn btn-outline-success w-100 text-white mb-2 py-2">
+                        <i class="fa-solid fa-right-to-bracket me-2"></i> Iniciar Sesión / Registro
+                    </a>
+                    <p class="text-light opacity-50 small text-center mt-3">© 2026 Ecovet Huánuco. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTON FLOTANTE WHATSAPP -->
+    <a href="https://wa.me/51923514364?text=Hola%20Ecovet,%20quisiera%20agendar%20un%20servicio" target="_blank" class="floating-whatsapp">
+        <i class="fa-brands fa-whatsapp fa-2xl"></i> Chatea con Nosotros
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
