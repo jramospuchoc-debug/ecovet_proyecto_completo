@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Administrador | Ecovet Huánuco</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --primary: #11dc6c; --secondary: #0b132b; }
+        body { background-color: #0f172a; color: #f8fafc; font-family: 'Segoe UI', system-ui, sans-serif; }
+        
+        .header-banner {
+            background: linear-gradient(135deg, #0b132b 0%, #1c2541 100%);
+            color: #ffffff;
+            padding: 25px 0;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .kpi-card { border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; background: #1c2541; color: #ffffff; }
+        .kpi-icon { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+        .table-card { border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; background: #1c2541; overflow: hidden; }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER BANNER -->
+    <div class="header-banner mb-4">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <h3 class="fw-bold mb-0 text-white"><i class="fa-solid fa-leaf text-success me-2"></i>ECOVET - Panel Administrador</h3>
+                <small class="text-light opacity-75">Gestión clínica y actualización de estado Spa</small>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <a href="/" class="btn btn-outline-light btn-sm"><i class="fa-solid fa-globe me-1"></i> Ver Web</a>
+                <a href="/logout" class="btn btn-danger btn-sm"><i class="fa-solid fa-right-from-bracket me-1"></i> Salir</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container pb-5">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold text-white mb-0"><i class="fa-solid fa-paw me-2 text-success"></i>Mascotas Atendidas</h4>
+            <a href="/nuevo" class="btn btn-success fw-bold px-4 rounded-pill shadow">
+                <i class="fa-solid fa-plus me-1"></i> Registrar Cita
+            </a>
+        </div>
+
+        <!-- KPI METRICAS -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="card kpi-card p-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="kpi-icon bg-success text-dark"><i class="fa-solid fa-paw"></i></div>
+                        <div>
+                            <small class="text-light opacity-75 fw-semibold">Total Citas</small>
+                            <h3 class="fw-bold mb-0 text-white" th:text="${#lists.size(citas)}">0</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card kpi-card p-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="kpi-icon bg-info text-dark"><i class="fa-solid fa-shower"></i></div>
+                        <div>
+                            <small class="text-light opacity-75 fw-semibold">Estado Spa</small>
+                            <h3 class="fw-bold mb-0 text-info">En Atención</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card kpi-card p-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="kpi-icon bg-warning text-dark"><i class="fa-solid fa-leaf"></i></div>
+                        <div>
+                            <small class="text-light opacity-75 fw-semibold">Filosofía</small>
+                            <h3 class="fw-bold mb-0 text-warning">Cero Papel</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card kpi-card p-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="kpi-icon bg-primary text-white"><i class="fa-solid fa-database"></i></div>
+                        <div>
+                            <small class="text-light opacity-75 fw-semibold">Base de Datos</small>
+                            <h3 class="fw-bold mb-0 text-primary">MySQL</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLA -->
+        <div class="card table-card">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0">
+                        <thead class="table-secondary text-dark">
+                            <tr>
+                                <th class="ps-4"># ID</th>
+                                <th>Mascota</th>
+                                <th>DNI / Cliente</th>
+                                <th>Servicio</th>
+                                <th>Estado Spa</th>
+                                <th style="width: 220px;">Progreso (%)</th>
+                                <th class="text-center pe-4">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="c : ${citas}">
+                                <td class="ps-4 fw-bold" th:text="${'#' + c.idCita}"></td>
+                                <td>
+                                    <span class="fw-bold text-success fs-6" th:text="${c.nombreMascota}"></span>
+                                </td>
+                                <td th:text="${c.dniCliente}"></td>
+                                <td th:text="${c.servicioSolicitado}"></td>
+                                <td>
+                                    <span class="badge rounded-pill bg-info text-dark px-3 py-2 fw-bold" th:text="${c.estadoSpa}"></span>
+                                </td>
+                                <td>
+                                    <div class="progress" style="height: 20px; border-radius: 10px; background-color: #0f172a;">
+                                        <div class="progress-bar bg-success progress-bar-striped progress-bar-animated fw-bold small text-dark" 
+                                             role="progressbar" 
+                                             th:style="'width: ' + ${c.progresoPorcentaje} + '%'" 
+                                             th:text="${c.progresoPorcentaje} + '%'"></div>
+                                    </div>
+                                </td>
+                                <td class="text-center pe-4">
+                                    <a th:href="@{/editar/{id}(id=${c.idCita})}" class="btn btn-warning btn-sm me-1 fw-bold" title="Editar">
+                                        <i class="fa-solid fa-pen"></i> Editar
+                                    </a>
+                                    <a th:href="@{/eliminar/{id}(id=${c.idCita})}" class="btn btn-danger btn-sm" onclick="return confirm('¿Seguro de eliminar este registro?');" title="Eliminar">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(citas)}">
+                                <td colspan="7" class="text-center py-5 text-light opacity-50">
+                                    <i class="fa-solid fa-folder-open fa-3x mb-3"></i>
+                                    <p class="mb-0 fs-5">No hay registros en la base de datos MySQL.</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

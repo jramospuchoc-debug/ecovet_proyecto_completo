@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Acceso al Sistema | Ecovet Huánuco</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --primary: #11dc6c; --secondary: #130074; }
+        
+        body { 
+            background: linear-gradient(rgba(19, 0, 116, 0.8), rgba(15, 23, 42, 0.88)), 
+                        url('https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&q=80&w=1920') center/cover no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            padding: 20px;
+        }
+
+        .login-card { 
+            border: none; 
+            border-radius: 24px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4); 
+            background: #ffffff; 
+            width: 100%;
+            max-width: 440px; 
+        }
+
+        .btn-ecovet {
+            background-color: var(--primary);
+            color: #ffffff;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .btn-ecovet:hover {
+            background-color: #0ebf5c;
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card p-4 p-md-5">
+        <div class="text-center mb-4">
+            <div class="d-inline-flex align-items-center justify-content-center bg-success-subtle text-success p-3 rounded-circle mb-3" style="width: 70px; height: 70px;">
+                <i class="fa-solid fa-leaf fa-2x"></i>
+            </div>
+            <h3 class="fw-bold text-dark mb-1">ECOVET</h3>
+            <p class="text-muted small">Sistema de Gestión Veterinaria Huánuco</p>
+        </div>
+
+        <div th:if="${param.registrado}" class="alert alert-success small py-2 mb-3">
+            <i class="fa-solid fa-circle-check me-1"></i> ¡Registro exitoso! Ya puedes iniciar sesión.
+        </div>
+
+        <div th:if="${error}" class="alert alert-danger small py-2 mb-3" th:text="${error}"></div>
+
+        <form action="/login" method="post">
+            <div class="mb-3">
+                <label class="form-label fw-bold text-secondary">DNI o Usuario</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light"><i class="fa-solid fa-user text-muted"></i></span>
+                    <input type="text" name="username" class="form-control" required placeholder="Ingresa tu DNI o Usuario">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold text-secondary">Contraseña</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light"><i class="fa-solid fa-lock text-muted"></i></span>
+                    <input type="password" name="password" class="form-control" required placeholder="Ingresa tu Contraseña">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-ecovet w-100 py-3 shadow-sm mt-2">
+                <i class="fa-solid fa-right-to-bracket me-1"></i> Iniciar Sesión
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <p class="small text-muted mb-2">¿Primera vez en Ecovet?</p>
+            <a href="/registro" class="btn btn-outline-success w-100 rounded-pill fw-bold">
+                <i class="fa-solid fa-user-plus me-1"></i> Crear Cuenta de Cliente
+            </a>
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="/" class="text-decoration-none text-muted small"><i class="fa-solid fa-arrow-left me-1"></i> Volver a la página principal</a>
+        </div>
+    </div>
+
+</body>
+</html>

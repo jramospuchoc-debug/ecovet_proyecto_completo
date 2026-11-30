@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Cliente | Ecovet Huánuco</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --primary: #11dc6c; --secondary: #130074; }
+        body { background: linear-gradient(135deg, var(--secondary) 0%, #1e1b4b 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; font-family: 'Segoe UI', system-ui, sans-serif; padding: 20px 0; }
+        .register-card { border: none; border-radius: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); background: white; overflow: hidden; width: 480px; }
+        .btn-ecovet { background-color: var(--primary); color: white; font-weight: bold; border-radius: 50px; }
+        .btn-ecovet:hover { background-color: #0ebf5c; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="register-card p-4 p-md-5">
+        <div class="text-center mb-4">
+            <div class="d-inline-flex align-items-center justify-content-center bg-success-subtle text-success p-3 rounded-circle mb-2" style="width: 65px; height: 65px;">
+                <i class="fa-solid fa-user-plus fa-2x"></i>
+            </div>
+            <h3 class="fw-bold text-dark mb-1">Crea tu Cuenta</h3>
+            <p class="text-muted small">Regístrate para ver el estado de tus mascotas en Ecovet</p>
+        </div>
+
+        <div th:if="${errorDni}" class="alert alert-danger small py-2 mb-3" th:text="${errorDni}"></div>
+
+        <form th:action="@{/registro}" th:object="${usuario}" method="post">
+            <div class="mb-3">
+                <label class="form-label fw-bold text-secondary">DNI</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light"><i class="fa-solid fa-id-card text-muted"></i></span>
+                    <input type="text" class="form-control" th:field="*{dni}" maxlength="8" placeholder="Ingrese DNI (8 dígitos)" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold text-secondary">Nombres</label>
+                    <input type="text" class="form-control" th:field="*{nombres}" placeholder="Ej. Juan" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label fw-bold text-secondary">Apellidos</label>
+                    <input type="text" class="form-control" th:field="*{apellidos}" placeholder="Ej. Pérez" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold text-secondary">Usuario (Opcional - usa tu DNI por defecto)</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light"><i class="fa-solid fa-at text-muted"></i></span>
+                    <input type="text" class="form-control" th:field="*{username}" placeholder="Ej. jperez">
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-bold text-secondary">Contraseña</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light"><i class="fa-solid fa-lock text-muted"></i></span>
+                    <input type="password" class="form-control" th:field="*{password}" placeholder="Crea una contraseña" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-ecovet w-100 py-3 shadow-sm">
+                <i class="fa-solid fa-check-circle me-1"></i> Registrarse e Iniciar
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <p class="small text-muted mb-0">¿Ya tienes una cuenta registrada? <a href="/login" class="text-success fw-bold text-decoration-none">Iniciar Sesión</a></p>
+        </div>
+    </div>
+
+</body>
+</html>
